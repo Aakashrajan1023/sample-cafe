@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bakery-cream: #FDFBF7;
+  --color-bakery-brown: #3B2314;
+  --color-bakery-gold: #D4AF37;
+  --color-bakery-beige: #EEDCC6;
+  --color-bakery-black: #1A1A1A;
+  
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  --animate-scrolldown: scrolldown 1.5s ease-in-out infinite;
+  
+  @keyframes scrolldown {
+    0% { transform: translateY(-100%); }
+    50% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Handled by Lenis */
+    @apply text-bakery-black bg-bakery-cream font-sans;
+  }
+  
+  body {
+    @apply antialiased overflow-x-hidden selection:bg-bakery-gold selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .interactive {
+    cursor: pointer;
+  }
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  .glass-dark {
+    @apply bg-bakery-black/80 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bakery-cream;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-bakery-gold/50 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-bakery-gold;
+}
+
+/* Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
