@@ -129,7 +129,7 @@ export const Hero = () => {
       </div>
       
       {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+      <div className="d-none md:absolute bottom-1 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
         <span className="text-xs uppercase tracking-widest text-bakery-black font-medium">Scroll</span>
         <div className="w-[1px] h-12 bg-bakery-black/20 overflow-hidden">
           <div className="w-full h-full bg-bakery-black origin-top animate-scrolldown" />
